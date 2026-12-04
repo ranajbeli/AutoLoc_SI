@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{asiApiUrl}}/agences/{{agenceId}}/employes"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nom": "Agence Tunis Centre",
+      "ville": "Tunis",
+      "employes": [
+        { "nom": "Trabelsi", "prenom": "Sami", "role": "AGENT" },
+        { "nom": "", "prenom": "Employé invalide", "role": "AGENT" }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Données invalides => 400', function () { pm.response.to.have.status(400); });
+order: 4700

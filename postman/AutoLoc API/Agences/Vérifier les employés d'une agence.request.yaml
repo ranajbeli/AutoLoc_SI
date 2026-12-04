@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{asiApiUrl}}/agences/{{agenceId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Lecture agence => 200', function () { pm.response.to.have.status(200); });
+      var json = pm.response.json();
+      pm.test('Effectif vérifié', function () { pm.expect(json.effectif).to.eql(2); });
+      pm.test('Employés persistés', function () { pm.expect(json.employes).to.have.lengthOf(2); });
+order: 4600
