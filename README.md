@@ -35,8 +35,8 @@ Hibernate crée et met à jour les tables avec `spring.jpa.hibernate.ddl-auto=up
 1. Cloner le dépôt :
 
 ```bash
-git clone https://github.com/isradebbabi/AutoLoc.git
-cd AutoLoc
+git clone https://github.com/ranajbeli/AutoLoc_SI.git
+cd AutoLoc_SI
 ```
 
 2. Ouvrir le dossier dans IntelliJ.
